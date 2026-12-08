@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Quanthar Technologies — Mobile Security, Android System Architecture, and AbhayaSetu: Community-Powered Emergency Safety Ecosystem for Android.">
+    <meta name="author" content="Bibhash Kumar Haldar">
+    <meta name="theme-color" content="#07050c">
+    <title>Quanthar Technologies | AbhayaSetu — Android Emergency Safety Ecosystem</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <style>
+        :root {
+            --bg-primary: #07050c;
+            --bg-surface: #110c1d;
+            --bg-surface-elevated: #181129;
+            --border-subtle: rgba(168, 85, 247, 0.22);
+            --border-strong: rgba(192, 132, 252, 0.45);
+            --accent-purple: #a855f7;
+            --accent-magenta: #c026d3;
+            --accent-glow: rgba(168, 85, 247, 0.18);
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --radius-lg: 16px;
+            --radius-md: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+            background-color: var(--bg-primary);
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(168, 85, 247, 0.14), transparent 38%),
+                radial-gradient(circle at 85% 25%, rgba(192, 38, 211, 0.10), transparent 42%);
+            color: var(--text-primary);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: #d8b4fe;
+            text-decoration: none;
+            transition: color 0.2s ease, opacity 0.2s ease;
+        }
+
+        a:hover {
+            color: #f3e8ff;
+            text-decoration: underline;
+        }
+
+        /* Navigation Header */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(7, 5, 12, 0.85);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .nav-container {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 0.9rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            text-decoration: none;
+        }
+
+        .brand:hover {
+            text-decoration: none;
+        }
+
+        .brand-logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid var(--border-strong);
+            box-shadow: 0 0 18px var(--accent-glow);
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: 0.01em;
+        }
+
+        .brand-tagline {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+        }
+
+        .nav-links a:hover {
+            color: #e9d5ff;
+            text-decoration: none;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 4rem;
+        }
+
+        /* Company Hero Banner */
+        .company-hero {
+            background: linear-gradient(145deg, var(--bg-surface), var(--bg-surface-elevated));
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 2.25rem 2rem;
+            margin-bottom: 2.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.75rem;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+        }
+
+        .hero-left {
+            display: flex;
+            align-items: center;
+            gap: 1.35rem;
+            flex: 1 1 480px;
+        }
+
+        .hero-logo {
+            width: 82px;
+            height: 82px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent-purple);
+            box-shadow: 0 0 28px rgba(168, 85, 247, 0.35);
+            flex-shrink: 0;
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #e9d5ff;
+            background: rgba(168, 85, 247, 0.16);
+            border: 1px solid var(--border-strong);
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            margin-bottom: 0.55rem;
+        }
+
+        .hero-title {
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.25;
+            margin-bottom: 0.35rem;
+        }
+
+        .hero-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.96rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.65rem 1.15rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .btn:hover {
+            text-decoration: none;
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #9333ea, #c026d3);
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(168, 85, 247, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid var(--border-strong);
+        }
+
+        /* Article Card */
+        article.featured-article {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem 2.25rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .article-header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.28;
+            color: var(--text-primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .article-meta {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        .article-meta strong {
+            color: #e9d5ff;
+        }
+
+        .divider {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(90deg, var(--accent-purple), var(--border-subtle), transparent);
+            margin: 1.6rem 0 2rem;
+        }
+
+        .architecture-figure {
+            margin: 0 auto 2.25rem;
+            text-align: center;
+            background: #0b0813;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+        }
+
+        .architecture-figure img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .architecture-caption {
+            margin-top: 0.75rem;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        section {
+            margin-bottom: 2.25rem;
+        }
+
+        section:last-child {
+            margin-bottom: 0;
+        }
+
+        h2 {
+            font-size: 1.38rem;
+            font-weight: 700;
+            color: #f3e8ff;
+            margin-bottom: 0.9rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        ul, ol {
+            padding-left: 1.4rem;
+            margin-bottom: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        li {
+            margin-bottom: 0.7rem;
+        }
+
+        li strong {
+            color: var(--text-primary);
+        }
+
+        /* Responsive Table */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 1.25rem 0 1.5rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.94rem;
+        }
+
+        thead tr {
+            background: linear-gradient(90deg, #271744, #1e1336);
+            color: #f8fafc;
+        }
+
+        th, td {
+            padding: 0.9rem 1rem;
+            border-bottom: 1px solid var(--border-subtle);
+            vertical-align: top;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Contact Box */
+        .contact-card {
+            background: var(--bg-surface-elevated);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-md);
+            padding: 1.35rem 1.5rem;
+            margin-top: 1.25rem;
+        }
+
+        .contact-card ul {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 0;
+        }
+
+        .contact-card li {
+            margin-bottom: 0.45rem;
+        }
+
+        .contact-card li:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Footer */
+        footer.site-footer {
+            max-width: 960px;
+            margin: 2rem auto 0;
+            padding: 1.5rem 0 0;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.15rem;
+        }
+
+        @media (max-width: 680px) {
+            .nav-links {
+                display: none;
+            }
+            .company-hero,
+            article.featured-article {
+                padding: 1.5rem 1.25rem;
+            }
+            .article-header h1 {
+                font-size: 1.55rem;
+            }
+            .hero-left {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#top" class="brand">
+                <img src="logo.png" alt="Quanthar Technologies Logo" class="brand-logo">
+                <div class="brand-text">
+                    <span class="brand-name">Quanthar Technologies</span>
+                    <span class="brand-tagline">Mobile Security &amp; Android System Architecture</span>
+                </div>
+            </a>
+            <nav class="nav-links" aria-label="Primary Navigation">
+                <a href="#features">Features</a>
+                <a href="#safety-intelligence">Safety Intelligence</a>
+                <a href="#workflow">Workflow</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top" class="container">
+        <section class="company-hero" aria-label="Company Overview">
+            <div class="hero-left">
+                <img src="logo.png" alt="Quanthar Technologies Emblem" class="hero-logo">
+                <div>
+                    <span class="badge">Quanthar Technologies</span>
+                    <h2 class="hero-title" style="border: none; padding: 0; margin-bottom: 0.35rem;">Engineering Resilient Mobile Safety &amp; Utility Software</h2>
+                    <p class="hero-subtitle" style="margin-bottom: 0;">Official developer portal for <strong>AbhayaSetu</strong> and Android applications built by Bibhash Kumar Haldar.</p>
+                </div>
+            </div>
+            <div class="hero-actions">
+                <a href="mailto:help.quanthar@gmail.com" class="btn btn-primary">Contact Support</a>
+                <a href="https://quanthar.blogspot.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Official Blog</a>
+            </div>
+        </section>
+
+        <article class="featured-article">
+            <header class="article-header">
+                <h1>AbhayaSetu: Building a Community-Powered Emergency Safety Ecosystem for Android</h1>
+                <p class="article-meta"><strong>By Bibhash Kumar Haldar</strong> | <em>Published in Mobile Security &amp; Android System Architecture</em></p>
+            </header>
+
+            <hr class="divider">
+
+            <section id="introduction">
+                <figure class="architecture-figure">
+                    <a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhs-sG_1jAXyx-ehyphenhyphenpD7CfM9Ljf0FqdQfmkYNHu12_ZBhgkkKAC1-RpGupE0pNkhp4CNrW_s2fbnhvm22gWqf_WkGkGct9RWUgqYp_atVNdKPWSnuv7JWdxZsCHiyDnRVi2TumywWgGgDBaEuEnl2ru8m33KqjFjh9IREJ-Dtgvf8meywrchesIfz5bu8c/s1376/1000188365.png" target="_blank" rel="noopener noreferrer">
+                        <img
+                            src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhs-sG_1jAXyx-ehyphenhyphenpD7CfM9Ljf0FqdQfmkYNHu12_ZBhgkkKAC1-RpGupE0pNkhp4CNrW_s2fbnhvm22gWqf_WkGkGct9RWUgqYp_atVNdKPWSnuv7JWdxZsCHiyDnRVi2TumywWgGgDBaEuEnl2ru8m33KqjFjh9IREJ-Dtgvf8meywrchesIfz5bu8c/w640-h358/1000188365.png"
+                            alt="AbhayaSetu: Architecture of a community-powered Android emergency safety ecosystem"
+                            title="AbhayaSetu: Android Emergency Safety Ecosystem"
+                            width="640"
+                            height="358"
+                        >
+                    </a>
+                    <figcaption class="architecture-caption">AbhayaSetu: Architecture of a community-powered Android emergency safety ecosystem</figcaption>
+                </figure>
+
+                <h2>Introduction</h2>
+
+                <p>In a personal safety emergency, every second matters. Yet many safety applications depend on complicated interfaces, multiple manual steps, or systems that are difficult to use under pressure. Getting help should be as straightforward and accessible as possible.</p>
+
+                <p><strong>AbhayaSetu</strong> is being developed to address this challenge through a community-powered Android safety ecosystem. Rather than functioning as just another SOS application, it brings together emergency alerts, trusted contacts, location sharing, nearby helper discovery, and voice communication in one place.</p>
+
+                <p>Built natively for Android using <strong>Kotlin, Jetpack Compose, Firebase, and modern Android system capabilities</strong>, AbhayaSetu focuses on making emergency assistance easier to initiate and coordinate. Its goal is to connect people who need help with trusted contacts and nearby community members who may be able to assist.</p>
+            </section>
+
+            <section id="features">
+                <h2>Core Features &amp; Engineering Highlights</h2>
+
+                <p>AbhayaSetu combines several practical safety features into a unified mobile experience:</p>
+
+                <ul>
+                    <li><strong>Emergency SOS &amp; Trusted Contact Alerts:</strong> Users can initiate an emergency workflow to notify selected contacts and share relevant location information, helping people they trust understand where assistance may be needed.</li>
+
+                    <li><strong>Community-Based Nearby Helper Network:</strong> The Ping Nearby Helpers feature is designed to connect someone requesting assistance with available nearby users. This creates an additional layer of community support beyond a user's personal contact list.</li>
+
+                    <li><strong>Voice Calling &amp; Real-Time Assistance:</strong> Integrated voice communication helps users and potential helpers communicate directly, making it easier to coordinate assistance when a situation requires immediate conversation.</li>
+
+                    <li><strong>Live Location Sharing:</strong> Location-sharing capabilities help trusted contacts and helpers understand the user's approximate whereabouts and coordinate their response.</li>
+
+                    <li><strong>Background Notifications &amp; Incoming Call Support:</strong> The application incorporates Android background execution and notification capabilities to improve the handling of incoming assistance requests, including situations where the application is not actively in the foreground. Actual delivery can depend on device settings, network availability, and Android restrictions.</li>
+
+                    <li><strong>Modern Android Interface:</strong> Built with Jetpack Compose, the interface focuses on accessibility, clear actions, and a straightforward experience so users can reach important safety features without navigating complicated menus.</li>
+
+                    <li><strong>Responsible Ad-Supported Access:</strong> Optional rewarded advertisements can provide additional usage opportunities for selected non-emergency features. Advertising is designed to remain separate from essential emergency functionality, and users are not required to watch an advertisement to access emergency assistance.</li>
+                </ul>
+            </section>
+
+            <section id="safety-intelligence">
+                <h2>Criminology &amp; Behavioral Safety Intelligence</h2>
+
+                <p>Technology can support personal safety, but awareness and preventive behavior remain important. AbhayaSetu promotes practical safety awareness alongside its digital assistance features. The objective is not to create fear, but to encourage people to recognize potentially unsafe situations and make informed decisions.</p>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Strategy</th>
+                                <th>Safety Insight</th>
+                                <th>Practical Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Situational Awareness</strong></td>
+                                <td>Being aware of surroundings can help people recognize potential risks earlier.</td>
+                                <td>Stay attentive while walking, particularly in unfamiliar or isolated locations.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Routine Awareness</strong></td>
+                                <td>Repeated routines and predictable movement patterns can sometimes expose personal habits.</td>
+                                <td>Be mindful when sharing location or routine information publicly and review who can access it.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Clear Boundaries</strong></td>
+                                <td>Communicating discomfort and personal boundaries can help prevent unwanted interactions from escalating.</td>
+                                <td>Use a firm voice, maintain a safe distance, and seek help when a situation feels unsafe.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Preparedness</strong></td>
+                                <td>Knowing how to contact trusted people before an emergency reduces confusion under pressure.</td>
+                                <td>Keep emergency contacts updated, understand the SOS process, and ensure relevant permissions are configured.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="workflow">
+                <h2>System Workflow: How Emergency Assistance Works</h2>
+
+                <p>AbhayaSetu is designed to make the process of requesting and coordinating help straightforward. Depending on the feature used, an assistance workflow can involve the following steps:</p>
+
+                <ol>
+                    <li><strong>Emergency Activation:</strong> The user initiates an SOS or assistance request through the application's available safety controls.</li>
+
+                    <li><strong>Location Resolution:</strong> The application attempts to obtain the user's current location, subject to device permissions and location availability.</li>
+
+                    <li><strong>Trusted Contact Notification:</strong> Relevant emergency information and location details can be shared with configured trusted contacts.</li>
+
+                    <li><strong>Nearby Helper Discovery:</strong> When the user requests community assistance, the application can identify and notify eligible nearby users through its connected services.</li>
+
+                    <li><strong>Communication &amp; Coordination:</strong> Voice calling and location-sharing features help users and potential helpers coordinate assistance.</li>
+
+                    <li><strong>Follow-Up:</strong> The application supports the broader assistance experience through call status handling and post-interaction feedback, helping improve accountability and user experience.</li>
+                </ol>
+
+                <p>These capabilities depend on internet connectivity, device permissions, supported Android behavior, and the availability of the relevant services. AbhayaSetu is intended to complement established emergency services, not replace them.</p>
+            </section>
+
+            <section id="privacy-reliability">
+                <h2>Privacy, Reliability &amp; Responsible Design</h2>
+
+                <p>Personal safety applications handle sensitive information, especially location and communication details. AbhayaSetu's development therefore emphasizes responsible handling of user information, permission-based access, and clear user actions.</p>
+
+                <ul>
+                    <li><strong>User-Controlled Permissions:</strong> Location, camera, microphone, and notification access are subject to Android permissions and the relevant feature requirements.</li>
+                    <li><strong>Reliable Communication Design:</strong> Emergency workflows are designed with attention to network availability, background execution restrictions, and failure handling.</li>
+                    <li><strong>Privacy Awareness:</strong> Location and personal information should only be shared for relevant safety purposes and with appropriate user awareness.</li>
+                    <li><strong>Safety Before Monetization:</strong> Optional advertising must never obstruct emergency actions, active calls, or essential safety features.</li>
+                </ul>
+            </section>
+
+            <section id="contact">
+                <h2>Conclusion &amp; Project Vision</h2>
+
+                <p>AbhayaSetu represents an effort to bring personal safety, community participation, and modern Android engineering together in a single mobile ecosystem. By combining emergency alerts, trusted contacts, nearby helper discovery, voice communication, and location sharing, the project aims to make requesting and coordinating help more accessible.</p>
+
+                <p>The larger vision is simple: safety should not depend only on having someone personally available at the right moment. A connected and responsible community can provide another layer of support when people need it most.</p>
+
+                <p>AbhayaSetu is an evolving project, and its features continue to be developed and improved with a focus on usability, reliability, privacy, and responsible technology.</p>
+
+                <p>For technical inquiries, collaboration, or feedback regarding the AbhayaSetu ecosystem, feel free to get in touch:</p>
+
+                <div class="contact-card">
+                    <ul>
+                        <li><strong>Company:</strong> Quanthar Technologies</li>
+                        <li><strong>Developer:</strong> Bibhash Kumar Haldar</li>
+                        <li><strong>Official Website:</strong> <a href="https://quanthar.blogspot.com/" target="_blank" rel="noopener noreferrer">https://quanthar.blogspot.com/</a></li>
+                        <li><strong>Support Email:</strong> <a href="mailto:help.quanthar@gmail.com">help.quanthar@gmail.com</a></li>
+                    </ul>
+                </div>
+            </section>
+        </article>
+
+        <footer class="site-footer">
+            <div>&copy; 2026 Quanthar Technologies. All rights reserved.</div>
+            <div class="footer-links">
+                <a href="https://quanthar.blogspot.com/" target="_blank" rel="noopener noreferrer">Official Blog</a>
+                <a href="app-ads.txt">app-ads.txt</a>
+                <a href="mailto:help.quanthar@gmail.com">help.quanthar@gmail.com</a>
+            </div>
+        </footer>
+    </main>
+
+</body>
+</html>
